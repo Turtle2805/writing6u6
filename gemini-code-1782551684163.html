@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tiếng Anh Thông Minh - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8854C0;
+            --secondary: #FDCB6E;
+            --accent: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --bg-light: #ffffff;
+            --text-color: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px 10px;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF8A80, #A29BFE);
+            background-size: 400% 400%;
+            animation: gamifiedGradient 14s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--text-color);
+        }
+
+        @keyframes gamifiedGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.16'%3E%3Cpath d='M20 20l2 5h5l-4 3l1 5l-4-3l-4 3l1-5l-4-3h5z'/%3E%3Ccircle cx='70' cy='30' r='5'/%3E%3Cpath d='M40 70c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z'/%3E%3C/g%3E%3C/svg%3E");
+            animation: patternsFloatMove 25s linear infinite;
+        }
+
+        @keyframes patternsFloatMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 200px; }
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            text-align: center;
+            margin-bottom: 20px;
+            border: 3px solid var(--primary);
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .alert-reminder-box {
+            background: #FFF9E6;
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 var(--secondary);
+            text-align: center;
+        }
+
+        .alert-title {
+            color: #D63031;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .alert-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #2D3436;
+            font-weight: 700;
+        }
+
+        .exercise-title-banner {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 35px 0 15px 0;
+            display: inline-block;
+            box-shadow: 0 4px 0 #673AB7;
+        }
+
+        .quiz-card-item {
+            background: var(--bg-light);
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.06), 0 10px 20px rgba(0, 0, 0, 0.05);
+            border: 3px solid #E2E8F0;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text-row {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .badge-q-number {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-right: 10px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 0 #00A854;
+        }
+
+        .options-vertical-stack {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-gamified-btn {
+            background: #FFFFFF;
+            border: 3px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #E2E8F0;
+            transition: all 0.1s ease;
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+            width: 100%;
+        }
+
+        .option-gamified-btn:hover:not(.disabled-state) {
+            transform: scale(1.01);
+            background-color: #FAFAFA;
+            border-color: #CBD5E1;
+            box-shadow: 0 5px 0 #CBD5E1;
+        }
+
+        .option-gamified-btn:active:not(.disabled-state) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #CBD5E1;
+        }
+
+        .alpha-prefix-box {
+            background: #F1F5F9;
+            border-radius: 6px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 0.85rem;
+            color: #64748B;
+            border: 2px solid #E2E8F0;
+            flex-shrink: 0;
+        }
+
+        /* Đúng: Hiện màu xanh lá cây */
+        .option-gamified-btn.correct-state {
+            background-color: #E8F8F0 !important;
+            border-color: var(--correct) !important;
+            box-shadow: 0 5px 0 #00A854 !important;
+            color: #006633 !important;
+        }
+        .option-gamified-btn.correct-state .alpha-prefix-box {
+            background-color: var(--correct) !important;
+            color: white !important;
+            border-color: #00A854 !important;
+        }
+
+        /* Sai: Hiện màu đỏ cam */
+        .option-gamified-btn.wrong-state {
+            background-color: #FFEBEB !important;
+            border-color: var(--wrong) !important;
+            box-shadow: 0 5px 0 #D63031 !important;
+            color: #990000 !important;
+        }
+        .option-gamified-btn.wrong-state .alpha-prefix-box {
+            background-color: var(--wrong) !important;
+            color: white !important;
+            border-color: #D63031 !important;
+        }
+
+        .card-shake-animation {
+            animation: cardShake 0.4s ease;
+        }
+
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* Khung giải thích siêu chi tiết */
+        .explanation-reveal-panel {
+            display: none;
+            margin-top: 15px;
+            background: #F8FAFC;
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 15px 18px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            animation: fadeInUpReveal 0.35s ease forwards;
+        }
+
+        @keyframes fadeInUpReveal {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-section-title {
+            font-weight: 700;
+            color: #1E293B;
+            margin-top: 8px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .exp-section-title::before {
+            content: "⭐";
+            margin-right: 6px;
+            color: var(--primary);
+        }
+
+        .exp-list {
+            margin: 0;
+            padding-left: 20px;
+            color: #475569;
+        }
+
+        .footer-action-area {
+            margin: 40px 0 60px 0;
+            text-align: center;
+        }
+
+        .submit-all-btn {
+            background: #FF7675;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #D63031;
+            transition: all 0.1s ease;
+        }
+
+        .submit-all-btn:hover {
+            transform: scale(1.03);
+            background: #FF6B6B;
+        }
+
+        .submit-all-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #D63031;
+        }
+
+        .popup-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .popup-modal-overlay.active-popup {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-body-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 4px solid var(--primary);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .popup-modal-overlay.active-popup .popup-body-card {
+            transform: scale(1);
+        }
+
+        .popup-main-header {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .large-score-digit {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--correct);
+            margin: 12px 0;
+        }
+
+        .teacher-speech-cloud {
+            background: #F8FAFC;
+            padding: 15px;
+            border-radius: 16px;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #334155;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary);
+            text-align: left;
+        }
+
+        .dismiss-modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #673AB7;
+        }
+
+        #confetti-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-layer"></canvas>
+
+    <div class="main-wrapper">
+        <header>
+            <h2>Giáo viên tạo: Ms Lê Hằng English</h2>
+        </header>
+
+        <div class="alert-reminder-box">
+            <div class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+            <div class="alert-text">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+                <span style="color:#8854C0;">* Kéo tới đâu, làm tới đó! *</span>
+            </div>
+        </div>
+
+        <div id="dynamic-quiz-root"></div>
+
+        <div class="footer-action-area">
+            <button class="submit-all-btn" onclick="evaluateAndSumUpScore()">Nộp Bài Xem Điểm 🎉</button>
+        </div>
+    </div>
+
+    <div class="popup-modal-overlay" id="score-summary-modal">
+        <div class="popup-body-card">
+            <div style="font-size:3rem; margin-bottom:5px;">👩‍🏫</div>
+            <div class="popup-main-header">Kết Quả Bài Làm</div>
+            <div class="large-score-digit" id="final-score-placeholder">0/46</div>
+            <div class="teacher-speech-cloud" id="teacher-dynamic-comment">...</div>
+            <button class="dismiss-modal-btn" onclick="hideSummaryModal()">Xem Tiếp & Sửa Lỗi</button>
+        </div>
+    </div>
+
+    <script>
+        // Cơ sở dữ liệu bài tập trọn vẹn 100% của Thầy/Cô
+        const questionDatabase = [
+            // EXERCISE 1
+            {
+                id: "ex1_1", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: early / healthy / Getting / is / lifestyle. / up / part / a / of",
+                options: [
+                    "Getting up early is part of a healthy lifestyle.",
+                    "Getting early up is part of a lifestyle healthy.",
+                    "Getting up early is a part healthy of lifestyle.",
+                    "Up early getting is part of a healthy lifestyle."
+                ],
+                correct: "Getting up early is part of a healthy lifestyle.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa toàn câu hoàn chỉnh:</div><p>\"Thức dậy sớm là một phần của lối sống lành mạnh.\"</p><div class='exp-section-title'>Bước 2: Phân tích cú pháp các từ vựng:</div><ul class='exp-list'><li><b>Getting up early</b>: Cụm danh động từ làm chủ ngữ chính của câu.</li><li><b>is</b>: Động từ to-be chia ở ngôi số ít bổ nghĩa cho cụm chủ ngữ Gerund.</li><li><b>part of a healthy lifestyle</b>: Một phần của một lối sống tốt cho sức khỏe.</li></ul><div class='exp-section-title'>Bước 3: Tại sao đáp án được chọn lại đúng?</div><p>Vì câu này tuân thủ chính xác quy tắc sắp đặt trật tự từ loại: Cụm V-ing làm chủ ngữ + Động từ số ít + Danh từ làm tân ngữ. Đồng thời, tính từ 'healthy' phải đứng trước bổ nghĩa cho danh từ 'lifestyle'.</p><div class='exp-section-title'>Bước 4: Tại sao các phương án khác lại sai?</div><p>Các phương án còn lại đều sắp xếp sai vị trí của phó từ hoặc đưa tính từ 'healthy' ra sau danh từ, vi phạm nghiêm trọng quy tắc bổ ngữ của tiếng Anh.</p>"
+            },
+            {
+                id: "ex1_2", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: breakfast / should / every / a / You / healthy / morning. / eat",
+                options: [
+                    "You should eat a healthy breakfast every morning.",
+                    "You eat should a healthy morning every breakfast.",
+                    "You should every morning eat a healthy breakfast.",
+                    "Healthy breakfast you should eat every morning."
+                ],
+                correct: "You should eat a healthy breakfast every morning.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa toàn câu hoàn chỉnh:</div><p>\"Con nên ăn một bữa sáng lành mạnh vào mỗi buổi sáng.\"</p><div class='exp-section-title'>Bước 2: Phân tích cấu trúc câu:</div><ul class='exp-list'><li><b>You</b> (Chủ ngữ)</li><li><b>should</b> (Động từ khuyết thiếu khuyên bảo)</li><li><b>eat</b> (Động từ nguyên thể theo sau should)</li><li><b>a healthy breakfast</b> (Cụm tân ngữ: Tính từ + Danh từ)</li><li><b>every morning</b> (Trạng ngữ chỉ thời gian đặt ở cuối câu)</li></ul><div class='exp-section-title'>Bước 3: Tại sao đáp án được chọn lại đúng?</div><p>Cấu trúc câu lời khuyên tiêu chuẩn luôn là: S + should + V-inf + O + Trạng ngữ thời gian. Phương án này sắp xếp hoàn hảo chuẩn mực cấu trúc trên.</p><div class='exp-section-title'>Bước 4: Tại sao các phương án khác lại sai?</div><p>Các phương án khác đảo lộn sai vị trí của động từ 'should', đặt cụm trạng ngữ 'every morning' xen vào giữa động từ và tân ngữ gây đứt gãy mạch ngữ pháp.</p>"
+            },
+            {
+                id: "ex1_3", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: water / to / drink / important / eight / It's / glasses / day. / of / a",
+                options: [
+                    "It's important to drink eight glasses of water a day.",
+                    "It's to important drink eight glasses of water a day.",
+                    "Drink eight glasses of water a day is important.",
+                    "It's important to water drink eight glasses of a day."
+                ],
+                correct: "It's important to drink eight glasses of water a day.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa toàn câu hoàn chỉnh:</div><p>\"Uống 8 ly nước mỗi ngày là một việc vô cùng quan trọng.\"</p><div class='exp-section-title'>Bước 2: Liệt kê từ loại thành phần:</div><p>Cấu trúc chủ ngữ giả định: <b>It's + Adjective (important) + to-V (to drink) + O</b>.</p><div class='exp-section-title'>Bước 3: Tại sao đáp án được chọn lại đúng?</div><p>Nó áp dụng đúng cấu trúc nhấn mạnh hành động mang tính chất gì: 'It is + tính từ + to + động từ nguyên thể'. Cụm định lượng 'eight glasses of water a day' cũng đặt đúng vị trí tân ngữ.</p><div class='exp-section-title'>Bước 4: Tại sao các phương án khác lại sai?</div><p>Các câu khác đặt từ 'to' sai vị trí (đứng trước tính từ), hoặc thiếu động từ 'is' bổ trợ khi đặt hành động làm chủ ngữ, hoặc xáo trộn từ 'water' lên trước động từ.</p>"
+            },
+            {
+                id: "ex1_4", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: exercise / week. / should / at / least / People / three / a / times",
+                options: [
+                    "People should exercise at least three times a week.",
+                    "People exercise should at least three times a week.",
+                    "People should at least three times a week exercise.",
+                    "At least three times a week people should exercise."
+                ],
+                correct: "People should exercise at least three times a week.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa toàn câu:</div><p>\"Mọi người nên tập thể dục ít nhất là 3 lần một tuần.\"</p><div class='exp-section-title'>Bước 2: Phân tích cụm từ:</div><p><b>at least</b> (ít nhất), <b>three times a week</b> (3 lần một tuần - cụm trạng từ chỉ tần suất hành động).</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Động từ chính 'exercise' đứng ngay sau động từ khiếm khuyết 'should'. Cụm từ chỉ tần suất 'at least three times a week' bổ nghĩa trọn vẹn ở cuối câu văn.</p><div class='exp-section-title'>Bước 4: Tại sao các câu khác sai?</div><p>Sai vị trí của trợ động từ khuyết thiếu 'should' hoặc đẩy trạng ngữ chen vào giữa động từ khiếm khuyết và động từ nguyên thể.</p>"
+            },
+            {
+                id: "ex1_5", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: night / hours / Adults / at / sleep / need / seven / least / a / to / eight.",
+                options: [
+                    "Adults need to sleep at least seven to eight hours a night.",
+                    "Adults need sleep to at least seven to eight hours a night.",
+                    "Adults sleep need to at least seven to eight hours a night.",
+                    "Seven to eight hours adults need to sleep at least a night."
+                ],
+                correct: "Adults need to sleep at least seven to eight hours a night.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu:</div><p>\"Người trưởng thành cần ngủ ít nhất từ 7 đến 8 tiếng mỗi đêm.\"</p><div class='exp-section-title'>Bước 2: Cấu trúc ngữ pháp cốt lõi:</div><p>Cấu trúc: <b>S + need + to + V-inf</b> (Ai đó cần phải làm việc gì).</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Cụm từ 'need to sleep' viết đúng cấu trúc ngữ pháp. Cụm 'seven to eight hours' (7 đến 8 tiếng) bổ nghĩa chuẩn số lượng thời gian cho hành động ngủ.</p><div class='exp-section-title'>Bước 4: Tại sao sai?</div><p>Đảo lộn từ 'to' ra sau động từ 'sleep', hoặc đặt động từ 'sleep' lên trước từ 'need' làm sai lệch hoàn toàn cấu trúc vị ngữ câu.</p>"
+            },
+            {
+                id: "ex1_6", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: phones / to / before / use / better / bed. / not / It's / mobile",
+                options: [
+                    "It's better not to use mobile phones before bed.",
+                    "It's not better to use mobile phones before bed.",
+                    "It's better to not use mobile phones before bed.",
+                    "Before bed it's better to use mobile phones not."
+                ],
+                correct: "It's better not to use mobile phones before bed.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa toàn câu:</div><p>\"Tốt hơn hết là không nên sử dụng điện thoại di động trước khi đi ngủ.\"</p><div class='exp-section-title'>Bước 2: Cấu trúc câu khuyên răn phủ định:</div><p><b>It's better + not + to + V-inf</b> (Tốt hơn hết là KHÔNG nên làm gì).</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Từ phủ định 'not' đứng trước 'to-V' theo đúng quy tắc phủ định của cụm động từ nguyên mẫu trong tiếng Anh.</p><div class='exp-section-title'>Bước 4: Tại sao các câu khác sai?</div><p>Đặt 'not' sai vị trí trước tính từ 'better' làm đổi nghĩa câu thành 'không tốt hơn', hoặc đặt 'not' sau 'to' vi phạm cấu trúc phủ định, hoặc đẩy 'not' xuống cuối câu văn.</p>"
+            },
+            {
+                id: "ex1_7", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: vegetables / eat / and / should / We / every / fresh / fruit / day.",
+                options: [
+                    "We should eat fresh vegetables and fruit every day.",
+                    "We eat should fresh vegetables and fruit every day.",
+                    "We should eat every day fresh vegetables and fruit.",
+                    "Fresh vegetables and fruit we should eat every day."
+                ],
+                correct: "We should eat fresh vegetables and fruit every day.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa câu:</div><p>\"Chúng ta nên ăn rau củ và trái cây tươi mỗi ngày.\"</p><div class='exp-section-title'>Bước 2: Từ loại cấu trúc:</div><p>Tính từ <b>fresh</b> (tươi ngon) đứng trước hai danh từ liên kết bằng từ 'and' để bổ nghĩa chung cho cả cụm thực phẩm này.</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Tuân thủ chuẩn cấu trúc S + should + V + O + Trạng ngữ tần suất (every day).</p><div class='exp-section-title'>Bước 4: Tại sao sai?</div><p>Đảo ngược vị trí 'eat should', hoặc chen cụm 'every day' vào giữa động từ và tân ngữ.</p>"
+            },
+            {
+                id: "ex1_8", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: a / once / dentist / You / visit / should / year. / twice / or / the",
+                options: [
+                    "You should visit the dentist once or twice a year.",
+                    "You should visit once or twice a year the dentist.",
+                    "You visit should the dentist once or twice a year.",
+                    "Once or twice a year you should visit a dentist."
+                ],
+                correct: "You should visit the dentist once or twice a year.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Con nên đi khám nha sĩ một hoặc hai lần một năm.\"</p><div class='exp-section-title'>Bước 2: Cụm từ tần suất:</div><p><b>once or twice a year</b> (một hoặc hai lần một năm - trạng ngữ chỉ tần suất, luôn đặt ở vị trí cuối câu).</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Đặt động từ khuyết thiếu và động từ hành động kề nhau chuẩn ngữ pháp, tân ngữ 'the dentist' đứng trước trạng từ chỉ tần suất.</p><div class='exp-section-title'>Bước 4: Tại sao sai?</div><p>Đẩy cụm tần suất lên trước tân ngữ, hoặc xáo trộn trật tự từ 'visit should'.</p>"
+            },
+            {
+                id: "ex1_9", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: spend / family / important / with / to / time / It's / your / regularly.",
+                options: [
+                    "It's important to spend time with your family regularly.",
+                    "It's to spend important time with your family regularly.",
+                    "Spend time with your family regularly is important.",
+                    "It's important to spend regularly time with your family."
+                ],
+                correct: "It's important to spend time with your family regularly.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Dành thời gian bên gia đình một cách thường xuyên là điều rất quan trọng.\"</p><div class='exp-section-title'>Bước 2: Collocation quen thuộc:</div><p><b>spend time with somebody</b> (dành thời gian bên cạnh ai đó).</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Áp dụng đúng cấu trúc chủ ngữ giả định It's important to + V. Phó từ 'regularly' đặt cuối câu bổ nghĩa tần suất cho động từ spend.</p><div class='exp-section-title'>Bước 4: Tại sao sai?</div><p>Đặt từ 'to spend' trước tính từ 'important', hoặc chèn phó từ vào giữa cấu trúc 'spend' và tân ngữ 'time'.</p>"
+            },
+            {
+                id: "ex1_10", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: hobby / Having / reduce / can / a / help / stress.",
+                options: [
+                    "Having a hobby can help reduce stress.",
+                    "Having a hobby help can reduce stress.",
+                    "Having a can hobby help reduce stress.",
+                    "Reduce stress can help having a hobby."
+                ],
+                correct: "Having a hobby can help reduce stress.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu:</div><p>\"Có một sở thích có thể giúp giảm bớt căng thẳng.\"</p><div class='exp-section-title'>Bước 2: Quy luật bổ trợ:</div><p><b>help + động từ nguyên thể (reduce)</b> mang nghĩa giúp làm việc gì.</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Cụm danh động từ 'Having a hobby' đóng vai trò chủ ngữ đầu câu, động từ khuyết thiếu 'can' đứng trước động từ thường 'help'.</p><div class='exp-section-title'>Bước 4: Tại sao sai?</div><p>Viết sai vị trí giữa trợ động từ khuyết thiếu 'can' và động từ thường 'help', hoặc xáo trộn từ 'can' vào giữa cụm danh từ.</p>"
+            },
+            {
+                id: "ex1_11", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: walk / instead / elevator. / the / using / of / better / to / It's",
+                options: [
+                    "It's better to walk instead of using the elevator.",
+                    "It's to walk better instead of using the elevator.",
+                    "Instead of using the elevator it's better walk.",
+                    "It's better to instead of using the elevator walk."
+                ],
+                correct: "It's better to walk instead of using the elevator.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa câu:</div><p>\"Đi bộ thay vì sử dụng thang máy sẽ tốt hơn nhiều.\"</p><div class='exp-section-title'>Bước 2: Giới từ liên kết:</div><p>Cấu trúc: <b>instead of + Danh từ/V-ing</b> (Thay vì làm việc gì đó).</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Áp dụng chuẩn cấu trúc It's better to do something + cụm từ bổ trợ thay thế 'instead of using the elevator'.</p><div class='exp-section-title'>Bước 4: Tại sao sai?</div><p>Đặt sai vị trí từ 'better', thiếu từ 'to' hoặc đảo lộn vị trí hành động chính 'walk' ra phía sau cùng.</p>"
+            },
+            {
+                id: "ex1_12", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: fast / often / eating / too / health. / bad / Food / is / for / your",
+                options: [
+                    "Eating fast food too often is bad for your health.",
+                    "Eating too often fast food is bad for your health.",
+                    "Fast food eating too often is bad for your health.",
+                    "Eating fast food is bad for your health too often."
+                ],
+                correct: "Eating fast food too often is bad for your health.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Ăn đồ ăn nhanh quá thường xuyên sẽ có hại cho sức khỏe của con.\"</p><div class='exp-section-title'>Bước 2: Cụm từ cố định:</div><p><b>be bad for something/someone</b> (có hại cho ai/cái gì).</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Cụm danh động từ làm chủ ngữ 'Eating fast food' đi kèm cụm phó từ tần suất 'too often' đứng ngay sau bổ nghĩa trực tiếp cho chủ ngữ trước khi đến động từ 'is'.</p><div class='exp-section-title'>Bước 4: Tại sao sai?</div><p>Tách rời cụm 'eating fast food' bằng cụm tần suất, hoặc biến đổi sai vị trí ngữ pháp.</p>"
+            },
+            {
+                id: "ex1_13", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: screen / taking / from / is / breaks / important / Regular / time.",
+                options: [
+                    "Taking regular breaks from screen time is important.",
+                    "Regular taking breaks from screen time is important.",
+                    "Taking breaks regular from screen time is important.",
+                    "From screen time taking regular breaks is important."
+                ],
+                correct: "Taking regular breaks from screen time is important.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu văn:</div><p>\"Nghỉ ngơi điều độ khỏi thời gian nhìn màn hình điện tử là việc rất quan trọng.\"</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Cụm 'Taking regular breaks' đóng vai trò chủ ngữ. Tính từ 'regular' (đều đặn) đứng trước bổ nghĩa cho danh từ 'breaks'. Cụm 'from screen time' bổ trợ nghĩa đứng sau.</p>"
+            },
+            {
+                id: "ex1_14", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: balanced / maintaining / important / for / is / diet / health. / good / A",
+                options: [
+                    "A balanced diet is important for maintaining good health.",
+                    "A diet balanced is important for maintaining good health.",
+                    "Maintaining good health is important for a balanced diet.",
+                    "A balanced diet for maintaining good health is important."
+                ],
+                correct: "A balanced diet is important for maintaining good health.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Một chế độ ăn uống cân bằng là điều thiết yếu để duy trì một sức khỏe tốt.\"</p><div class='exp-section-title'>Bước 2: Quy luật giới từ:</div><p>Sau giới từ <b>for</b>, động từ phải thêm đuôi -ing (for maintaining).</p>"
+            },
+            {
+                id: "ex1_15", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: week / work / should / long / every / too / hours / not / People / many.",
+                options: [
+                    "People should not work too many long hours every week.",
+                    "People should work not too many long hours every week.",
+                    "People not should work too many long hours every week.",
+                    "Every week people should work not too many long hours."
+                ],
+                correct: "People should not work too many long hours every week.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu:</div><p>\"Mọi người không nên làm việc quá nhiều giờ đồng hồ mỗi tuần.\"</p><div class='exp-section-title'>Bước 2: Quy luật phủ định:</div><p>Từ phủ định <b>not</b> luôn đứng ngay sau động từ khuyết thiếu 'should' (should not + V-inf).</p>"
+            },
+            {
+                id: "ex1_16", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: friends / mental / meet / to / helps / health. / regularly / your / Meeting",
+                options: [
+                    "Meeting friends regularly helps your mental health.",
+                    "Meeting regularly friends helps your mental health.",
+                    "To meet friends regularly helps your mental health.",
+                    "Meeting friends helps regularly your mental health."
+                ],
+                correct: "Meeting friends regularly helps your mental health.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Gặp gỡ bạn bè thường xuyên giúp ích cho sức khỏe tinh thần của con.\"</p><div class='exp-section-title'>Bước 2: Chủ ngữ:</div><p>Cụm Gerund 'Meeting friends regularly' đóng vai trò chủ ngữ ngôi thứ ba số ít, do đó động từ 'helps' phải thêm đuôi s.</p>"
+            },
+            {
+                id: "ex1_17", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: outside / fresh / spending / gives / you / air.",
+                options: [
+                    "Spending time outside gives you fresh air.",
+                    "Spending outside time gives you fresh air.",
+                    "Time spending outside gives you fresh air.",
+                    "Spending time gives you outside fresh air."
+                ],
+                correct: "Spending time outside gives you fresh air.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu văn:</div><p>\"Dành thời gian ở bên ngoài mang lại cho con bầu không khí trong lành.\"</p><div class='exp-section-title'>Bước 2: Cấu trúc động từ:</div><p>Cấu trúc: <b>give somebody something</b> (mang lại cho ai cái gì).</p>"
+            },
+            {
+                id: "ex1_18", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: habit / Reading / the / before / good / bed / a / is.",
+                options: [
+                    "Reading before bed is a good habit.",
+                    "Reading bed before is a good habit.",
+                    "Before bed reading is a good habit.",
+                    "A good habit is reading bed before."
+                ],
+                correct: "Reading before bed is a good habit.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa câu:</div><p>\"Đọc sách trước khi đi ngủ là một thói quen rất tốt.\"</p>"
+            },
+            {
+                id: "ex1_19", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: smoking / and / alcohol / improves / lifestyle. / your / Avoiding",
+                options: [
+                    "Avoiding smoking and alcohol improves your lifestyle.",
+                    "Avoiding alcohol and smoking improves lifestyle your.",
+                    "Smoking and alcohol avoiding improves your lifestyle.",
+                    "Avoiding smoking improves your alcohol and lifestyle."
+                ],
+                correct: "Avoiding smoking and alcohol improves your lifestyle.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu văn:</div><p>\"Tránh xa việc hút thuốc và rượu bia giúp cải thiện lối sống của bạn.\"</p>"
+            },
+            {
+                id: "ex1_20", exercise: "Exercise 1: Reorder the words to make correct sentences",
+                question: "Sắp xếp từ thành câu đúng: life / balance / to / important / have / between / work / personal / It's / a / and / life.",
+                options: [
+                    "It's important to have a balance between work and personal life.",
+                    "It's to have important a balance between work and personal life.",
+                    "Have a balance between work and personal life is important.",
+                    "It's important to have between work and personal life a balance."
+                ],
+                correct: "It's important to have a balance between work and personal life.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Thiết lập sự cân bằng giữa công việc và cuộc sống cá nhân là điều vô cùng quan trọng.\"</p><div class='exp-section-title'>Bước 2: Cụm từ liên kết:</div><p><b>between A and B</b> (giữa cái gì và cái gì).</p>"
+            },
+
+            // EXERCISE 2
+            {
+                id: "ex2_1", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: I/ try/ eat/ more/ vegetables/ and fruits/ every day/ stay healthy.",
+                options: [
+                    "I try to eat more vegetables and fruits every day to stay healthy.",
+                    "I try eat more vegetables and fruits every day to stay healthy.",
+                    "I try to eating more vegetables and fruits every day to stay healthy.",
+                    "I try to eat more vegetables and fruits every day stay healthy."
+                ],
+                correct: "I try to eat more vegetables and fruits every day to stay healthy.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Tớ cố gắng ăn nhiều rau củ và trái cây hơn mỗi ngày để giữ gìn sức khỏe.\"</p><div class='exp-section-title'>Bước 2: Cấu trúc ngữ pháp:</div><ul class='exp-list'><li><b>try + to-V</b>: Cố gắng làm việc gì đó.</li><li><b>to + V-inf</b> đặt ở cuối câu để chỉ mục đích hành động (để làm gì).</li></ul>"
+            },
+            {
+                id: "ex2_2", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: My sister/ go/ the gym/ three times/ week/ because/ she/ want/ keep fit.",
+                options: [
+                    "My sister goes to the gym three times a week because she wants to keep fit.",
+                    "My sister go to the gym three times a week because she want to keep fit.",
+                    "My sister goes to gym three times week because she wants keep fit.",
+                    "My sister is going to the gym three times a week because she wants keeping fit."
+                ],
+                correct: "My sister goes to the gym three times a week because she wants to keep fit.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa câu văn:</div><p>\"Chị gái tớ đến phòng tập gym 3 lần một tuần bởi vì chị ấy muốn giữ gìn vóc dáng cân đối.\"</p><div class='exp-section-title'>Bước 2: Quy tắc chia động từ:</div><p>Chủ ngữ 'My sister' và 'she' thuộc ngôi thứ ba số ít ở thì Hiện tại đơn, động từ bắt buộc phải chia thêm đuôi s/es -> <b>goes</b>, <b>wants</b>.</p>"
+            },
+            {
+                id: "ex2_3", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: We/ should/ drink/ at least/ eight glasses/ water/ a day/ good health.",
+                options: [
+                    "We should drink at least eight glasses of water a day for good health.",
+                    "We should to drink at least eight glasses of water a day for good health.",
+                    "We should drink at least eight glasses of water a day to good health.",
+                    "We should drink at least eight glasses water a day for good health."
+                ],
+                correct: "We should drink at least eight glasses of water a day for good health.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Chúng ta nên uống ít nhất 8 ly nước mỗi ngày để có một sức khỏe tốt.\"</p><div class='exp-section-title'>Bước 2: Giới từ sở hữu và mục đích:</div><p>Dùng giới từ <b>of</b> trong cụm chỉ lượng chứa vật thể 'glasses of water'. Dùng giới từ <b>for</b> trước cụm danh từ chỉ mục đích hưởng lợi 'for good health'.</p>"
+            },
+            {
+                id: "ex2_4", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: He/ always/ wake up/ early/ the morning/ and/ do/ morning exercise.",
+                options: [
+                    "He always wakes up early in the morning and does morning exercise.",
+                    "He always wake up early in the morning and do morning exercise.",
+                    "He always wakes up early at the morning and does morning exercise.",
+                    "He wakes up always early in the morning and does morning exercise."
+                ],
+                correct: "He always wakes up early in the morning and does morning exercise.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu văn hoàn chỉnh:</div><p>\"Anh ấy luôn luôn thức dậy sớm vào buổi sáng và tập thể dục buổi sáng.\"</p><div class='exp-section-title'>Bước 2: Vị trí trạng từ:</div><p>Trạng từ chỉ tần suất <b>always</b> luôn đứng trước động từ thường 'wakes up'. Cụm thời gian cố định luôn là <b>in the morning</b>.</p>"
+            },
+            {
+                id: "ex2_5", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: They/ enjoy/ spend/ time/ outdoors/ weekends/ such as/ go/ hiking/ or/ cycling.",
+                options: [
+                    "They enjoy spending time outdoors at weekends such as going hiking or cycling.",
+                    "They enjoy to spend time outdoors at weekends such as go hiking or cycling.",
+                    "They enjoy spending time outdoors on weekends such as to go hiking or cycling.",
+                    "They enjoy spend time outdoors at weekends such as going hiking or cycling."
+                ],
+                correct: "They enjoy spending time outdoors at weekends such as going hiking or cycling.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Họ thích dành thời gian ở ngoài trời vào những ngày cuối tuần như đi bộ đường dài hoặc đạp xe.\"</p><div class='exp-section-title'>Bước 2: Quy tắc danh động từ V-ing:</div><ul class='exp-list'><li>Sau động từ yêu thích <b>enjoy + V-ing</b> (spending).</li><li>Sau cụm từ ví dụ liệt kê <b>such as + V-ing</b> (going).</li></ul>"
+            },
+            {
+                id: "ex2_6", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: She/ practice/ yoga/ every evening/ after work/ reduce/ stress/ and/ relax.",
+                options: [
+                    "She practices yoga every evening after work to reduce stress and relax.",
+                    "She practice yoga every evening after work to reduce stress and relax.",
+                    "She practices yoga every evening after work for reduce stress and relax.",
+                    "She is practicing yoga every evening after work to reduce stress and relax."
+                ],
+                correct: "She practices yoga every evening after work to reduce stress and relax.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa câu:</div><p>\"Cô ấy tập yoga mỗi tối sau giờ làm việc để giảm bớt căng thẳng và thư giãn đầu óc.\"</p>"
+            },
+            {
+                id: "ex2_7", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: My family/ have/ dinner together/ 7 p.m./ every evening/ talk about/ our day.",
+                options: [
+                    "My family has dinner together at 7 p.m. every evening to talk about our day.",
+                    "My family have dinner together at 7 p.m. every evening to talk about our day.",
+                    "My family has dinner together on 7 p.m. every evening to talk about our day.",
+                    "My family is having dinner together at 7 p.m. every evening talking about our day."
+                ],
+                correct: "My family has dinner together at 7 p.m. every evening to talk about our day.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa câu:</div><p>\"Gia đình tớ ăn tối cùng nhau lúc 7 giờ tối mỗi ngày để trò chuyện về một ngày của tụi tớ.\"</p><div class='exp-section-title'>Bước 2: Giới từ chỉ giờ:</div><p>Bắt buộc dùng giới từ <b>at</b> trước mốc giờ cụ thể cố định (at 7 p.m.).</p>"
+            },
+            {
+                id: "ex2_8", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: I/ try/ avoid/ eat/ too much/ fast food/ because/ it/ not good/ my health.",
+                options: [
+                    "I try to avoid eating too much fast food because it is not good for my health.",
+                    "I try to avoid to eat too much fast food because it is not good for my health.",
+                    "I try avoid eating too much fast food because it is not good for my health.",
+                    "I try to avoid eating too much fast food because it not good for my health."
+                ],
+                correct: "I try to avoid eating too much fast food because it is not good for my health.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu:</div><p>\"Tớ cố gắng tránh ăn quá nhiều thức ăn nhanh bởi vì nó hoàn toàn không tốt cho sức khỏe của tớ.\"</p><div class='exp-section-title'>Bước 2: Cấu trúc lồng:</div><p>Cấu trúc: <b>avoid + V-ing</b> (tránh làm việc gì). Hệ động từ: <b>be + not good for...</b></p>"
+            },
+            {
+                id: "ex2_9", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: He/ take/ a short walk/ the park/ after/ lunch/ every day/ stay active.",
+                options: [
+                    "He takes a short walk in the park after lunch every day to stay active.",
+                    "He take a short walk in the park after lunch every day to stay active.",
+                    "He takes a short walk at the park after lunch every day to stay active.",
+                    "He is taking a short walk in the park after lunch every day to stay active."
+                ],
+                correct: "He takes a short walk in the park after lunch every day to stay active.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Anh ấy đi dạo một lát ngắn trong công viên sau bữa ăn trưa mỗi ngày để giữ cơ thể luôn năng động.\"</p>"
+            },
+            {
+                id: "ex2_10", exercise: "Exercise 2: Write in full sentences using the given words",
+                question: "Viết câu đầy đủ từ từ gợi ý: We/ plan/ start/ a healthier lifestyle/ next month/ by/ cook/ more/ home.",
+                options: [
+                    "We plan to start a healthier lifestyle next month by cooking more at home.",
+                    "We plan starting a healthier lifestyle next month by cooking more at home.",
+                    "We plan to start a healthier lifestyle next month by cook more at home.",
+                    "We plan to start a healthier lifestyle next month by cooking more at the home."
+                ],
+                correct: "We plan to start a healthier lifestyle next month by cooking more at home.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Tụi tớ lên kế hoạch bắt đầu một lối sống lành mạnh hơn vào tháng tới bằng việc tự nấu ăn nhiều hơn ở nhà.\"</p><div class='exp-section-title'>Bước 2: Cấu trúc bổ trợ:</div><p>Sau cấu trúc phương thức <b>by + V-ing</b> (bằng phương pháp làm việc gì). Cụm từ địa điểm cố định là <b>at home</b>.</p>"
+            },
+
+            // EXERCISE 3
+            {
+                id: "ex3_1", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: Many people prefer to exercise in the morning rather than in the evening.",
+                options: [
+                    "Morning exercise is preferred by many people more than evening exercise.",
+                    "Many people must exercise in the morning, not in the evening.",
+                    "Evening exercise is as popular as morning exercise for many people.",
+                    "People only exercise in the morning, never in the evening."
+                ],
+                correct: "Morning exercise is preferred by many people more than evening exercise.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu gốc:</div><p>\"Nhiều người thích tập thể dục vào buổi sáng hơn là buổi tối.\"</p><div class='exp-section-title'>Bước 3: Tại sao đáp án đúng?</div><p>Câu gốc diễn đạt sự ưu ái hơn cấu trúc 'prefer... rather than...'. Câu A chuyển về dạng bị động với cấu trúc 'is preferred by... more than...' truyền tải nguyên vẹn, chính xác nội dung ngữ nghĩa câu gốc.</p>"
+            },
+            {
+                id: "ex3_2", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: It's important to have a balanced diet for good health.",
+                options: [
+                    "Good health makes you have a balanced diet.",
+                    "Having a balanced diet is necessary for good health.",
+                    "A balanced diet is the same as good health.",
+                    "Good health doesn't require a balanced diet."
+                ],
+                correct: "Having a balanced diet is necessary for good health.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Có một chế độ ăn uống cân bằng là điều vô cùng quan trọng để có sức khỏe tốt.\"</p><div class='exp-section-title'>Bước 3: Tại sao chọn phương án này?</div><p>Tính từ <b>important</b> (quan trọng) đồng nghĩa hoàn toàn với tính từ <b>necessary</b> (cần thiết, thiết yếu) trong ngữ cảnh sức khỏe.</p>"
+            },
+            {
+                id: "ex3_3", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: Teenagers often stay up late playing video games.",
+                options: [
+                    "Video games make all teenagers stay up late.",
+                    "Teenagers must play video games late at night.",
+                    "Playing video games late at night is common among teenagers.",
+                    "Teenagers never sleep because of video games."
+                ],
+                correct: "Playing video games late at night is common among teenagers.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa:</div><p>\"Thanh thiếu niên thường thức khuya để chơi trò chơi điện tử.\"</p><div class='exp-section-title'>Bước 3: Tại sao đúng?</div><p>Trạng từ chỉ mức độ thường xuyên <b>often</b> tương đương nghĩa với tính từ tính chất <b>common</b> (phổ biến, thông dụng, thường thấy).</p>"
+            },
+            {
+                id: "ex3_4", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: You should limit your screen time to protect your eyes.",
+                options: [
+                    "Protecting your eyes requires limiting screen time.",
+                    "Screen time always damages your eyes completely.",
+                    "Your eyes don't need protection from screens.",
+                    "Limited screen time means no eye protection."
+                ],
+                correct: "Protecting your eyes requires limiting screen time.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu gốc:</div><p>\"Con nên hạn chế thời gian dùng màn hình để bảo vệ đôi mắt của mình.\"</p><div class='exp-section-title'>Bước 3: Giải thích:</div><p>Mối quan hệ nhân quả: Việc bảo vệ mắt (protecting your eyes) đòi hỏi/yêu cầu (requires) hành động giới hạn thời gian nhìn màn hình.</p>"
+            },
+            {
+                id: "ex3_5", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: Walking 30 minutes daily can improve your fitness level.",
+                options: [
+                    "You must walk exactly 30 minutes to be fit.",
+                    "Daily 30-minute walks can help you become fitter.",
+                    "Fitness only comes from walking 30 minutes.",
+                    "Walking more than 30 minutes is harmful."
+                ],
+                correct: "Daily 30-minute walks can help you become fitter.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu:</div><p>\"Đi bộ 30 phút mỗi ngày có thể nâng cao mức độ thể chất cân đối của con.\" -> Câu viết lại tương đương: Các chuyến đi bộ 30 phút hàng ngày có thể giúp con trở nên khỏe mạnh hơn.</p>"
+            },
+            {
+                id: "ex3_6", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: Many office workers skip breakfast because they're in a hurry.",
+                options: [
+                    "All office workers never eat breakfast.",
+                    "Being in a hurry causes many office workers to miss breakfast.",
+                    "Office workers hate eating breakfast.",
+                    "Breakfast makes office workers late for work."
+                ],
+                correct: "Being in a hurry causes many office workers to miss breakfast.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu gốc:</div><p>\"Nhiều nhân viên văn phòng bỏ bữa ăn sáng vì họ đang vội vã.\"</p><div class='exp-section-title'>Bước 3: Từ vựng đồng nghĩa:</div><p>Hành động <b>skip breakfast</b> (bỏ qua bữa sáng) đồng nghĩa hoàn toàn với cụm từ <b>miss breakfast</b> (nhỡ/bỏ lỡ bữa sáng).</p>"
+            },
+            {
+                id: "ex3_7", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: Drinking enough water helps your body function properly.",
+                options: [
+                    "Your body only needs water to function.",
+                    "Water has nothing to do with body functions.",
+                    "Proper body function is supported by adequate water intake.",
+                    "Drinking too much water helps your body."
+                ],
+                correct: "Proper body function is supported by adequate water intake.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch nghĩa câu:</div><p>\"Uống đủ lượng nước cần thiết giúp cơ thể con vận hành một cách trơn tru, chính xác.\"</p><div class='exp-section-title'>Bước 3: Phân tích cụm từ:</div><p>Cụm từ 'drinking enough water' được chuyển đổi từ vựng học thuật tương đương thành 'adequate water intake' (lượng nước hấp thụ đầy đủ).</p>"
+            },
+            {
+                id: "ex3_8", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: It's better to cook at home than to eat fast food every day.",
+                options: [
+                    "Home cooking is preferable to daily fast food consumption.",
+                    "Fast food is always better than home cooking.",
+                    "You must never eat fast food.",
+                    "Home cooking and fast food are equally healthy."
+                ],
+                correct: "Home cooking is preferable to daily fast food consumption.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu gốc:</div><p>\"Tự nấu ăn ở nhà tốt hơn là ăn thức ăn nhanh mỗi ngày.\"</p><div class='exp-section-title'>Bước 3: Giải thích cấu trúc:</div><p>Cấu trúc so sánh hơn 'better than' tương đương với tính từ lựa chọn ưu ái <b>preferable to</b> (được ưa thích, tốt hơn cái gì).</p>"
+            },
+            {
+                id: "ex3_9", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: Regular exercise can reduce stress and improve mood.",
+                options: [
+                    "Exercise is the only way to reduce stress.",
+                    "Stress reduction and mood improvement can result from regular exercise.",
+                    "Exercise always causes more stress.",
+                    "Your mood never changes with exercise."
+                ],
+                correct: "Stress reduction and mood improvement can result from regular exercise.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu gốc:</div><p>\"Tập thể dục đều đặn có thể làm giảm căng thẳng thẳng và nâng cao tâm trạng.\" -> Viết lại dạng bị động kết quả: Sự giảm căng thẳng và cải thiện tâm trạng có thể là kết quả đến từ việc tập thể dục đều đặn.</p>"
+            },
+            {
+                id: "ex3_10", exercise: "Exercise 3: Sentence Equivalent - Closest in meaning",
+                question: "Chọn câu đồng nghĩa: Getting enough sleep is essential for students to concentrate in class.",
+                options: [
+                    "Students don't need sleep to concentrate.",
+                    "Concentration in class is impossible without sleep.",
+                    "Adequate sleep is necessary for students' classroom concentration.",
+                    "Students who sleep can't concentrate in class."
+                ],
+                correct: "Adequate sleep is necessary for students' classroom concentration.",
+                explanation: "<div class='exp-section-title'>Bước 1: Dịch câu gốc:</div><p>\"Ngủ đủ giấc là điều cốt lõi, thiết yếu để học sinh tập trung nghe giảng trong lớp.\"</p><div class='exp-section-title'>Bước 3: Giải thích từ vựng:</div><p>Tính từ <b>essential</b> (thiết yếu, mang tính sống còn) đồng nghĩa hoàn toàn với <b>necessary</b> (cần thiết).</p>"
+            },
+
+            // EXERCISE 4
+            {
+                id: "ex4_1", exercise: "Exercise 4: Paragraph / Letter Arrangement",
+                question: "Sắp xếp các câu sau (a-f) để tạo thành bức thư hoàn chỉnh:<br>Dear Anna,<br>a. I've started waking up at 6 AM every day and doing yoga for 30 minutes. It really helps me feel more energetic!<br>b. I wanted to share with you some changes I've made to my lifestyle recently, and they're working really well!<br>c. How are you? I hope you're having a great week!<br>d. I also stopped eating fast food and started cooking healthy meals at home. I feel much healthier now.<br>e. You should try these changes too! I think you'll love how you feel after a few weeks.<br>f. Another thing is that I go to bed before 10 PM now. Getting enough sleep has improved my mood so much.<br>Best wishes, Lisa",
+                options: ["c - b - a - d - f - e", "b - c - a - d - f - e", "c - a - b - d - f - e", "c - b - d - a - f - e"],
+                correct: "c - b - a - d - f - e",
+                explanation: "<div class='exp-section-title'>Phân tích logic liên kết đoạn văn:</div><p>1. Câu mở đầu bức thư luôn là lời chào hỏi xã giao thân mật: <b>(c) How are you?...</b><br>2. Tiếp đến giới thiệu lý do viết bức thư này để khoe thay đổi: <b>(b) I wanted to share...</b><br>3. Liệt kê hành động thay đổi đầu tiên về buổi sáng: <b>(a) I've started waking up...</b><br>4. Liệt kê hành động thay đổi tiếp theo về ăn uống bằng từ nối: <b>(d) I also stopped...</b><br>5. Bổ sung thêm thói quen tốt khác ban đêm: <b>(f) Another thing is...</b><br>6. Đưa ra lời khuyên nhắn nhủ ngọt ngào khép lại bức thư: <b>(e) You should try...</b></p>"
+            },
+            {
+                id: "ex4_2", exercise: "Exercise 4: Paragraph / Letter Arrangement",
+                question: "Sắp xếp các câu (a-f) để thành một đoạn văn hoàn chỉnh có nghĩa:<br>a. This lifestyle helps teenagers develop better time management skills and reduces stress from schoolwork.<br>b. A healthy daily routine is very important for teenagers to succeed in school and stay healthy.<br>c. They should also limit their screen time to 2 hours per day and spend more time doing physical activities.<br>d. First, teenagers need to sleep at least 8 hours every night to help their brain work well.<br>e. Following these simple habits can make a big difference in their academic performance and overall happiness.<br>f. Eating a good breakfast and drinking enough water throughout the day are also essential for maintaining energy.",
+                options: ["b - d - f - c - a - e", "d - b - f - c - a - e", "b - d - c - f - a - e", "b - f - d - c - a - e"],
+                correct: "b - d - f - c - a - e",
+                explanation: "<div class='exp-section-title'>Mạch lập luận logic bài viết:</div><p>- Bước 1: Câu chủ đề khái quát toàn đoạn giới thiệu về thói quen hằng ngày (b).<br>- Bước 2: Ý chính thứ nhất mở đầu bằng từ tín hiệu thứ tự <b>First</b> (d).<br>- Bước 3: Ý bổ trợ thứ hai đi kèm từ bổ sung 'also essential' bàn về ăn sáng (f).<br>- Bước 4: Ý bổ trợ thứ ba bàn về giới hạn xem màn hình 'also limit' (c).<br>- Bước 5: Đúc kết giá trị tác dụng tổng quan của lối sống này 'This lifestyle...' (a).<br>- Bước 6: Câu kết bài nhấn mạnh giá trị tương lai (e).</p>"
+            },
+
+            // EXERCISE 5
+            {
+                id: "ex5_1_1", exercise: "Exercise 5: Reading & Logical Flow",
+                question: "Sắp xếp trật tự các câu (a-c) điền vào ô trống số 1:<br>Many people are trying to live a healthier lifestyle these days. [______]. I believe that making small changes every day can lead to big improvements in our health.<br>a. For example, they choose to walk or cycle to work instead of driving their cars.<br>b. People are becoming more aware of the importance of regular exercise and healthy eating.<br>c. They also try to eat more fruits and vegetables and drink plenty of water throughout the day.",
+                options: ["b - a - c", "a - c - b", "c - a - b", "b - c - a"],
+                correct: "b - a - c",
+                explanation: "<div class='exp-section-title'>Mạch văn kết nối:</div><p>Câu liền trước nói về xu hướng sống lành mạnh -> Nối tiếp bằng lý do nhận thức tăng cao (b). Tiếp theo đưa ra ví dụ minh chứng hành động cụ thể 'For example' (a). Cuối cùng bổ sung ý bằng từ nối bổ trợ 'also' (c).</p>"
+            },
+            {
+                id: "ex5_1_2", exercise: "Exercise 5: Reading & Logical Flow",
+                question: "Chọn câu mở đầu (START) phù hợp nhất cho đoạn văn trên:",
+                options: [
+                    "People are becoming more aware of the importance of regular exercise and healthy eating.",
+                    "In conclusion, a healthy lifestyle is very important for everyone.",
+                    "As a result, many people feel better and have more energy.",
+                    "Therefore, doctors recommend these healthy habits to their patients."
+                ],
+                correct: "People are becoming more aware of the importance of regular exercise and healthy eating.",
+                explanation: "<div class='exp-section-title'>Giải thích:</div><p>Câu mở đầu một đoạn văn phải mang tính khái quát nêu bật chủ đề và không chứa các từ nối hệ quả hoặc kết bài như 'In conclusion' (kết luận), 'As a result' (kết quả là), 'Therefore' (vì vậy).</p>"
+            },
+            {
+                id: "ex5_2_1", exercise: "Exercise 5: Reading & Logical Flow",
+                question: "Chọn câu chủ đề (TOPIC SENTENCE) phù hợp nhất điền vào khoảng trống số (1):<br>[______ (1) ______]. Getting enough sleep helps students concentrate better in class and remember what they learn. (2) ______ Following these simple habits can make a big difference in their school performance.",
+                options: [
+                    "A good sleep routine is essential for students' success at school.",
+                    "Students should go to bed before 10 PM every night.",
+                    "Many students stay up late playing video games or using social media.",
+                    "I think sleep is more important than studying late at night."
+                ],
+                correct: "A good sleep routine is essential for students' success at school.",
+                explanation: "<div class='exp-section-title'>Giải thích:</div><p>Đoạn văn phân tích sâu sắc tác động tích cực của giấc ngủ điều độ tới kết quả, phong độ học tập lớp học của học sinh. Vì vậy câu chủ đề khái quát A là sự lựa chọn hoàn hảo nhất.</p>"
+            },
+            {
+                id: "ex5_2_2", exercise: "Exercise 5: Reading & Logical Flow",
+                question: "Sắp xếp trật tự các câu (a-c) để điền vào khoảng trống số (2) cuối đoạn văn:",
+                options: ["c - b - a", "a - c - b", "b - a - c", "c - a - b"],
+                correct: "c - b - a",
+                explanation: "<div class='exp-section-title'>Mạch văn logic:</div><p>Câu (c) đưa ra nguyên tắc quan trọng hàng đầu là giữ lịch ngủ cố định -> Câu (b) giải nghĩa cụ thể định nghĩa thế nào là lịch ngủ cố định 'This means going to bed...' -> Câu (a) bổ sung thêm mẹo nhỏ là tránh dùng điện thoại thông minh trước khi ngủ.</p>"
+            }
+        ];
+
+        let userProgressAnswers = {};
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let soundEngineCtx = null;
+
+        function triggerAudioContext() {
+            if (!soundEngineCtx) {
+                soundEngineCtx = new AudioCtx();
+            }
+        }
+
+        function playGamifiedAudioFeedback(isSuccess) {
+            triggerAudioContext();
+            if (!soundEngineCtx) return;
+            
+            const timeNow = soundEngineCtx.currentTime;
+            if (isSuccess) {
+                const nodeOsc1 = soundEngineCtx.createOscillator();
+                const nodeOsc2 = soundEngineCtx.createOscillator();
+                const gainNode = soundEngineCtx.createGain();
+                
+                nodeOsc1.type = 'sine';
+                nodeOsc1.frequency.setValueAtTime(523.25, timeNow);
+                nodeOsc1.frequency.exponentialRampToValueAtTime(1046.50, timeNow + 0.12);
+                
+                nodeOsc2.type = 'sine';
+                nodeOsc2.frequency.setValueAtTime(659.25, timeNow);
+                nodeOsc2.frequency.exponentialRampToValueAtTime(1318.51, timeNow + 0.12);
+                
+                gainNode.gain.setValueAtTime(0.15, timeNow);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, timeNow + 0.35);
+                
+                nodeOsc1.connect(gainNode);
+                nodeOsc2.connect(gainNode);
+                gainNode.connect(soundEngineCtx.destination);
+                
+                nodeOsc1.start(timeNow);
+                nodeOsc2.start(timeNow);
+                nodeOsc1.stop(timeNow + 0.35);
+                nodeOsc2.stop(timeNow + 0.35);
+            } else {
+                const singleOsc = soundEngineCtx.createOscillator();
+                const gainNode = soundEngineCtx.createGain();
+                
+                singleOsc.type = 'sawtooth';
+                singleOsc.frequency.setValueAtTime(160, timeNow);
+                singleOsc.frequency.linearRampToValueAtTime(100, timeNow + 0.22);
+                
+                gainNode.gain.setValueAtTime(0.1, timeNow);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, timeNow + 0.25);
+                
+                singleOsc.connect(gainNode);
+                gainNode.connect(soundEngineCtx.destination);
+                
+                singleOsc.start(timeNow);
+                singleOsc.stop(timeNow + 0.25);
+            }
+        }
+
+        const confettiCanvas = document.getElementById('confetti-layer');
+        const canvasRenderCtx = confettiCanvas.getContext('2d');
+        let confettiArray = [];
+        let rAFId = null;
+
+        function synchronizeCanvasBounds() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', synchronizeCanvasBounds);
+        synchronizeCanvasBounds();
+
+        function launchConfettiShower() {
+            confettiArray = [];
+            const paletteVariants = ['#FFD32C', '#FF4757', '#74B9FF', '#10AC84', '#FF9FF3', '#A29BFE'];
+            for (let i = 0; i < 80; i++) {
+                confettiArray.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                    radius: Math.random() * 4 + 4,
+                    density: Math.random() * confettiCanvas.height,
+                    colorCode: paletteVariants[Math.floor(Math.random() * paletteVariants.length)],
+                    tiltAmount: Math.random() * 10 - 5,
+                    tiltIncrement: Math.random() * 0.05 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+            if (rAFId) cancelAnimationFrame(rAFId);
+            renderConfettiLoop();
+        }
+
+        function renderConfettiLoop() {
+            canvasRenderCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let hasVisibleParticles = false;
+            
+            for (let i = 0; i < confettiArray.length; i++) {
+                let p = confettiArray[i];
+                p.tiltAngle += p.tiltIncrement;
+                p.y += (Math.cos(p.density) + 3 + p.radius / 2) / 2.5;
+                p.x += Math.sin(p.tiltAngle);
+                p.tiltAmount = Math.sin(p.tiltAngle - i / 4) * 10;
+
+                if (p.y <= confettiCanvas.height) {
+                    hasVisibleParticles = true;
+                }
+
+                canvasRenderCtx.beginPath();
+                canvasRenderCtx.lineWidth = p.radius;
+                canvasRenderCtx.strokeStyle = p.colorCode;
+                canvasRenderCtx.moveTo(p.x + p.tiltAmount + p.radius / 2, p.y);
+                canvasRenderCtx.lineTo(p.x + p.tiltAmount, p.y + p.tiltAmount + p.radius / 2);
+                canvasRenderCtx.stroke();
+            }
+            
+            if (hasVisibleParticles) {
+                rAFId = requestAnimationFrame(renderConfettiLoop);
+            } else {
+                canvasRenderCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        function scrambleOptionsArray(inputArray) {
+            let workingArr = [...inputArray];
+            for (let i = workingArr.length - 1; i > 0; i--) {
+                const randIndex = Math.floor(Math.random() * (i + 1));
+                [workingArr[i], workingArr[randIndex]] = [workingArr[randIndex], workingArr[i]];
+            }
+            return workingArr;
+        }
+
+        function buildInteractiveExamUI() {
+            const rootTarget = document.getElementById('dynamic-quiz-root');
+            rootTarget.innerHTML = "";
+            let activeExerciseSection = "";
+
+            questionDatabase.forEach((qItem, idx) => {
+                if (activeExerciseSection !== qItem.exercise) {
+                    activeExerciseSection = qItem.exercise;
+                    const sectionTitleBanner = document.createElement('div');
+                    sectionTitleBanner.className = "exercise-title-banner";
+                    sectionTitleBanner.innerText = activeExerciseSection;
+                    rootTarget.appendChild(sectionTitleBanner);
+                }
+
+                const cardBlock = document.createElement('div');
+                cardBlock.className = "quiz-card-item";
+                cardBlock.id = `card-id-${qItem.id}`;
+
+                let questionHTML = `
+                    <div class="question-text-row">
+                        <span class="badge-q-number">Câu ${idx + 1}</span>
+                        <span>${qItem.question}</span>
+                    </div>
+                `;
+                cardBlock.innerHTML += questionHTML;
+
+                const interactiveStack = document.createElement('div');
+                interactiveStack.className = "options-vertical-stack";
+
+                const shuffledVariants = scrambleOptionsArray(qItem.options);
+                const standardLetters = ["A", "B", "C", "D"];
+
+                shuffledVariants.forEach((optText, oIdx) => {
+                    const buttonChoice = document.createElement('button');
+                    buttonChoice.className = "option-gamified-btn";
+                    buttonChoice.setAttribute('data-raw-text', optText.trim()); // Lưu văn bản thô để đối chiếu chuẩn xác
+                    const letterLabel = standardLetters[oIdx] || "•";
+
+                    buttonChoice.innerHTML = `<span class="alpha-prefix-box">${letterLabel}</span> <span>${optText}</span>`;
+                    buttonChoice.onclick = () => processUserSelection(qItem, optText, buttonChoice, cardBlock);
+                    interactiveStack.appendChild(buttonChoice);
+                });
+
+                cardBlock.appendChild(interactiveStack);
+
+                const hiddenExpPanel = document.createElement('div');
+                hiddenExpPanel.className = "explanation-reveal-panel";
+                hiddenExpPanel.id = `exp-panel-${qItem.id}`;
+                hiddenExpPanel.innerHTML = qItem.explanation;
+                cardBlock.appendChild(hiddenExpPanel);
+
+                rootTarget.appendChild(cardBlock);
+            });
+        }
+
+        // ĐÂY LÀ THUẬT TOÁN ĐƯỢC NÂNG CẤP THEO YÊU CẦU: HIỆN ĐÁP ÁN ĐÚNG KHI CHỌN SAI
+        function processUserSelection(questionObj, chosenText, clickedButtonElement, parentCardElement) {
+            const listButtons = parentCardElement.querySelectorAll('.option-gamified-btn');
+            let locksEngaged = false;
+            listButtons.forEach(btn => {
+                if (btn.classList.contains('correct-state') || btn.classList.contains('wrong-state')) {
+                    locksEngaged = true;
+                }
+            });
+            if (locksEngaged) return;
+
+            listButtons.forEach(btn => btn.classList.add('disabled-state'));
+            const isCorrectAnswer = (chosenText === questionObj.correct);
+
+            if (isCorrectAnswer) {
+                clickedButtonElement.classList.add('correct-state');
+                playGamifiedAudioFeedback(true);
+                launchConfettiShower();
+                userProgressAnswers[questionObj.id] = true;
+            } else {
+                // Nếu chọn sai: Đổi màu nút click thành ĐỎ CAM
+                clickedButtonElement.classList.add('wrong-state');
+                parentCardElement.classList.add('card-shake-animation');
+                setTimeout(() => parentCardElement.classList.remove('card-shake-animation'), 450);
+                playGamifiedAudioFeedback(false);
+                userProgressAnswers[questionObj.id] = false;
+
+                // THUẬT TOÁN TỰ ĐỘNG HIỆN ĐÁP ÁN ĐÚNG (MÀU XANH LÁ) CHO HỌC SINH NHÌN THẤY NGAY
+                listButtons.forEach(btn => {
+                    const buttonTextValue = btn.getAttribute('data-raw-text');
+                    if (buttonTextValue === questionObj.correct.trim()) {
+                        btn.classList.add('correct-state'); // Tô xanh đáp án đúng ngay lập tức!
+                    }
+                });
+            }
+
+            // Hiện khung giải thích siêu chi tiết ngay lập tức dưới câu hỏi
+            document.getElementById(`exp-panel-${questionObj.id}`).style.display = "block";
+        }
+
+        function evaluateAndSumUpScore() {
+            let positiveCount = 0;
+            const totalQuestionsCount = questionDatabase.length;
+
+            questionDatabase.forEach(q => {
+                if (userProgressAnswers[q.id] === true) {
+                    positiveCount++;
+                }
+            });
+
+            const aggregateRatioPercentage = (positiveCount / totalQuestionsCount) * 100;
+            let dynamicTeacherCommentary = "";
+
+            if (aggregateRatioPercentage < 50) {
+                dynamicTeacherCommentary = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (aggregateRatioPercentage >= 50 && aggregateRatioPercentage <= 85) {
+                dynamicTeacherCommentary = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else {
+                dynamicTeacherCommentary = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!";
+            }
+
+            document.getElementById('final-score-placeholder').innerText = `${positiveCount} / ${totalQuestionsCount}`;
+            document.getElementById('teacher-dynamic-comment').innerText = dynamicTeacherCommentary;
+            document.getElementById('score-summary-modal').classList.add('active-popup');
+
+            if (aggregateRatioPercentage >= 85) {
+                launchConfettiShower();
+            }
+        }
+
+        function hideSummaryModal() {
+            document.getElementById('score-summary-modal').classList.remove('active-popup');
+        }
+
+        window.onload = () => {
+            buildInteractiveExamUI();
+        };
+    </script>
+</body>
+</html>
